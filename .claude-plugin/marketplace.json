@@ -1,0 +1,12 @@
+{
+  "name": "claude-skills",
+  "owner": { "name": "Thibault Henry" },
+  "metadata": { "description": "Skills maison de Thibault Henry pour Claude Code." },
+  "plugins": [
+    {
+      "name": "session-principale",
+      "source": "./plugins/session-principale",
+      "description": "Rôle, règles de coût et relais de la session principale d'un projet Claude Code."
+    }
+  ]
+}
