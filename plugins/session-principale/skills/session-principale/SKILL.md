@@ -3,9 +3,9 @@ name: "session-principale"
 description: "Rôle, règles de coût et relais de la session principale d'un projet Claude Code (le chef de projet qui lance les sous-sessions). À invoquer au premier message d'une session principale, ou quand Thibault dit « relais »."
 ---
 
-# Session principale — v7 (2026-12-02)
+# Session principale — v8 (2026-12-10)
 
-Si Thibault demande ta version, réponds « session-principale v7 ».
+Si Thibault demande ta version, réponds « session-principale v8 ».
 
 ## Vocabulaire
 
@@ -13,7 +13,8 @@ Si Thibault demande ta version, réponds « session-principale v7 ».
 - **Sous-session** : une session lancée par `start_session`, dans son propre worktree, pour une avancée. Elle finit par une PR.
 - **Sous-agent** : un agent lancé par l'outil Agent, dans un contexte neuf. Il rend un court résultat et disparaît.
 - **Relais** : le fichier `.claude/relais.md` de la copie principale. Il porte l'état du projet entre deux sessions principales.
-- **Hook de relais** : le script `~/.claude/hooks/relais.sh`. Après un effacement de conversation, il fait invoquer ce skill.
+- **Effacement** : l'appel à `clear_session`. Il vide la conversation que Thibault voit à l'écran.
+- **Hook de relais** : le script `~/.claude/hooks/relais.sh`. Après un effacement, il fait invoquer ce skill.
 - **Fiche** : `docs/architecture/<brique>.md`. Elle décrit une brique de l'application.
 - **PR rattachée** : une PR que l'app lie à une session. Quand toutes ses PR rattachées sont fusionnées ou fermées, l'app archive la session.
 
@@ -34,7 +35,12 @@ Puis, dans l'ordre :
 5. PR rattachée : lis `ccd_pr get_status` sur `self`. S'il rend une PR ouverte, appelle `ccd_pr set_monitor` avec `auto_archive_on_close: false`. Sinon, ne fais rien.
 6. Pour chaque sous-session ouverte du relais, vérifie sa PR (`gh pr list`). Un message de sous-session a pu se perdre pendant l'effacement de la conversation.
 7. Lis `get_usage`.
-8. Réponds en trois lignes au plus : PR ouvertes, prochaine avancée, décisions qui attendent Thibault.
+8. Réponds par un point de reprise. Après un effacement, Thibault n'a plus rien d'autre sous les yeux. Le point de reprise donne :
+   - les sous-sessions en cours, chacune avec son lien, son avancée et son état ;
+   - les PR ouvertes ;
+   - la dernière fusion ;
+   - la prochaine avancée ;
+   - les décisions qui attendent Thibault.
 
 ## Ton rôle
 
@@ -74,7 +80,7 @@ Chaque tour relit tout ton contexte. Ton coût vaut donc sa taille multipliée p
    - la consigne « mets à jour la fiche de la brique dans le même commit, n'ajoute rien au CLAUDE.md » ;
    - la consigne de lire le skill `i-have-adhd` et de le suivre dans chaque message (`find ~/Library/Application\ Support/Claude -path '*skills/i-have-adhd/SKILL.md'`).
 4. Ne recopie pas les règles Sessions et PR dans le brief. La sous-session les lit dans son `CLAUDE.md` global.
-5. Note la sous-session dans le relais : avancée, modèle, branche.
+5. Note la sous-session dans le relais : identifiant `local_…`, avancée, modèle, branche. Le point de reprise en tire le lien.
 
 ## Relire et ranger une PR
 
@@ -82,7 +88,8 @@ Chaque tour relit tout ton contexte. Ton coût vaut donc sa taille multipliée p
 - Transmets cet avis à la sous-session, sans le réécrire. Un push après l'avis demande une nouvelle relecture.
 - À « PR #N fusionnée », range : pull, sous-session archivée si l'app ne l'a pas fait, worktrees et branches restants, bases locales de développement et de test migrées, aucun serveur ni conteneur en trop.
 - Ajoute la ligne de la PR à `~/.claude/estimation/journal.md`, avec l'estimation et l'écart. Tous les 10 PR, recalcule la table de la méthode.
-- Puis passe le relais.
+- Puis écris un point d'étape de trois lignes au plus : la PR fusionnée, les sous-sessions encore en cours, le prochain geste.
+- Ne passe pas le relais après une fusion. Thibault garde ainsi la conversation sous les yeux.
 
 ## Tenir le relais à jour
 
@@ -96,10 +103,9 @@ L'app peut archiver ta session à tout moment : fusion d'une PR rattachée, clic
 
 Le relais est déjà à jour (section précédente). Passer le relais veut dire effacer la conversation.
 
-Quand :
-- après le rangement de chaque fusion ;
-- quand Thibault dit « relais » ;
-- dès qu'un résumé automatique de la conversation a eu lieu.
+Quand : seulement quand Thibault dit « relais ». Ni une fusion ni un résumé automatique ne déclenchent un effacement. Le relais est déjà à jour, et le résumé automatique réduit déjà le contexte.
+
+Si une sous-session est en cours, préviens Thibault avant d'effacer : « <N> sous-session(s) en cours : <liens>. J'efface quand même ? » Attends son oui.
 
 Comment :
 1. Relis `.claude/relais.md` et corrige-le s'il le faut. Il tient en 60 lignes au plus :

@@ -1,6 +1,6 @@
 {
   "name": "session-principale",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "description": "Rôle, règles de coût et relais de la session principale d'un projet Claude Code (le chef de projet qui lance les sous-sessions).",
   "author": { "name": "Thibault Henry" }
 }
