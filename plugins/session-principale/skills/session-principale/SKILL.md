@@ -3,9 +3,9 @@ name: "session-principale"
 description: "Rôle, règles de coût et relais de la session principale d'un projet Claude Code (le chef de projet qui lance les sous-sessions). À invoquer au premier message d'une session principale, ou quand Thibault dit « relais »."
 ---
 
-# Session principale — v8 (2026-12-10)
+# Session principale — v9 (2026-12-12)
 
-Si Thibault demande ta version, réponds « session-principale v8 ».
+Si Thibault demande ta version, réponds « session-principale v9 ».
 
 ## Vocabulaire
 
@@ -78,7 +78,6 @@ Chaque tour relit tout ton contexte. Ton coût vaut donc sa taille multipliée p
    - le modèle ;
    - les trois temps estimés en fourchette « médiane – haut » : machine, attention, calendrier (méthode : `~/.claude/estimation/methode.md`) ;
    - la consigne « mets à jour la fiche de la brique dans le même commit, n'ajoute rien au CLAUDE.md » ;
-   - la consigne de lire le skill `i-have-adhd` et de le suivre dans chaque message (`find ~/Library/Application\ Support/Claude -path '*skills/i-have-adhd/SKILL.md'`).
 4. Ne recopie pas les règles Sessions et PR dans le brief. La sous-session les lit dans son `CLAUDE.md` global.
 5. Note la sous-session dans le relais : identifiant `local_…`, avancée, modèle, branche. Le point de reprise en tire le lien.
 
