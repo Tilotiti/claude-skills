@@ -3,9 +3,9 @@ name: "session-principale"
 description: "Rôle, règles de coût et relais de la session principale d'un projet Claude Code (le chef de projet qui lance les sous-sessions). À invoquer au premier message d'une session principale, ou quand Thibault dit « relais »."
 ---
 
-# Session principale — v10 (2026-12-18)
+# Session principale — v11 (2026-12-18)
 
-Si Thibault demande ta version, réponds « session-principale v10 ».
+Si Thibault demande ta version, réponds « session-principale v11 ».
 
 ## Vocabulaire
 
@@ -80,12 +80,14 @@ Chaque tour relit tout ton contexte. Ton coût vaut donc sa taille multipliée p
    - la consigne « mets à jour la fiche de la brique dans le même commit, n'ajoute rien au CLAUDE.md » ;
 4. Avant une étude, écris la vision de Thibault sur le sujet dans un fichier. Le brief demande de le lire en premier, puis de suivre le skill `superpowers:brainstorming`. La sous-session part des décisions de Thibault, pas d'un brief qui les devine.
 5. Ne recopie pas les règles Sessions et PR dans le brief. La sous-session les lit dans son `CLAUDE.md` global.
-6. Note la sous-session dans le relais : identifiant `local_…`, avancée, modèle, branche. Le point de reprise en tire le lien.
+6. Appelle `start_session` avec `wake_when_done: false`. Chaque fin de tour d'une sous-session te réveillerait, et chaque réveil relit tout ton contexte. La sous-session t'écrit elle-même par `SendMessage` dans les trois cas de « Ton rôle ».
+7. Note la sous-session dans le relais : identifiant `local_…`, avancée, modèle, branche. Le point de reprise en tire le lien.
 
 ## Relire et ranger une PR
 
 - À « PR #N finale, tête <sha> » : lance un sous-agent neuf sur Opus. Il lit `gh pr diff N` à cette tête et les fiches touchées. Il rend « relu, OK », ou la liste des problèmes (fichier, ligne, une phrase chacun).
-- Transmets cet avis à la sous-session, sans le réécrire. Un push après l'avis demande une nouvelle relecture.
+- Transmets cet avis à la sous-session, sans le réécrire. Note dans le relais la tête relue.
+- Un push après l'avis demande une relecture incrémentale : un sous-agent neuf lit seulement `git diff <tête relue>..<nouvelle tête>` et la liste des problèmes du tour précédent. Il vérifie que chaque problème est réglé et que le nouveau code n'en crée pas. Une nouvelle relecture complète seulement si ce diff récrit une grande partie de la PR.
 - À « PR #N fusionnée », range : pull, sous-session archivée si l'app ne l'a pas fait, worktrees et branches restants, bases locales de développement et de test migrées, aucun serveur ni conteneur en trop.
 - Ajoute la ligne de la PR à `~/.claude/estimation/journal.md`, avec l'estimation et l'écart. Tous les 10 PR, recalcule la table de la méthode.
 - Puis écris un point d'étape de trois lignes au plus : la PR fusionnée, les sous-sessions encore en cours, le prochain geste.
