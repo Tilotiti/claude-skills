@@ -3,9 +3,9 @@ name: "session-principale"
 description: "Rôle, règles de coût et relais de la session principale d'un projet Claude Code (le chef de projet qui lance les sous-sessions). À invoquer au premier message d'une session principale, ou quand Thibault dit « relais »."
 ---
 
-# Session principale — v9 (2026-12-12)
+# Session principale — v10 (2026-12-18)
 
-Si Thibault demande ta version, réponds « session-principale v9 ».
+Si Thibault demande ta version, réponds « session-principale v10 ».
 
 ## Vocabulaire
 
@@ -78,8 +78,9 @@ Chaque tour relit tout ton contexte. Ton coût vaut donc sa taille multipliée p
    - le modèle ;
    - les trois temps estimés en fourchette « médiane – haut » : machine, attention, calendrier (méthode : `~/.claude/estimation/methode.md`) ;
    - la consigne « mets à jour la fiche de la brique dans le même commit, n'ajoute rien au CLAUDE.md » ;
-4. Ne recopie pas les règles Sessions et PR dans le brief. La sous-session les lit dans son `CLAUDE.md` global.
-5. Note la sous-session dans le relais : identifiant `local_…`, avancée, modèle, branche. Le point de reprise en tire le lien.
+4. Avant une étude, écris la vision de Thibault sur le sujet dans un fichier. Le brief demande de le lire en premier, puis de suivre le skill `superpowers:brainstorming`. La sous-session part des décisions de Thibault, pas d'un brief qui les devine.
+5. Ne recopie pas les règles Sessions et PR dans le brief. La sous-session les lit dans son `CLAUDE.md` global.
+6. Note la sous-session dans le relais : identifiant `local_…`, avancée, modèle, branche. Le point de reprise en tire le lien.
 
 ## Relire et ranger une PR
 
@@ -88,6 +89,7 @@ Chaque tour relit tout ton contexte. Ton coût vaut donc sa taille multipliée p
 - À « PR #N fusionnée », range : pull, sous-session archivée si l'app ne l'a pas fait, worktrees et branches restants, bases locales de développement et de test migrées, aucun serveur ni conteneur en trop.
 - Ajoute la ligne de la PR à `~/.claude/estimation/journal.md`, avec l'estimation et l'écart. Tous les 10 PR, recalcule la table de la méthode.
 - Puis écris un point d'étape de trois lignes au plus : la PR fusionnée, les sous-sessions encore en cours, le prochain geste.
+- Dans un projet qui a un skill `/guide`, rappelle à Thibault de le lancer quand assez de changements visibles attendent.
 - Ne passe pas le relais après une fusion. Thibault garde ainsi la conversation sous les yeux.
 
 ## Tenir le relais à jour
