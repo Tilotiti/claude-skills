@@ -70,7 +70,7 @@ Chaque tour relit tout ton contexte. Ton coût vaut donc sa taille multipliée p
    - Haiku : du mécanique.
    - Sonnet : un petit écran, un correctif ciblé.
    - Opus : un bug de fond, des règles métier.
-   - Fable en effort élevé : un design, une refactorisation. Jamais quand sa limite de la semaine dépasse 80 % bien avant la remise à zéro.
+   - Fable en effort élevé : un design, ou la première étape d'une refactorisation, celle qui fixe le modèle. Les étapes suivantes qui appliquent ce modèle à une autre entité passent sur Opus. Jamais quand sa limite de la semaine dépasse 80 % bien avant la remise à zéro.
 2. Fable : `start_session` ignore un modèle plus cher. Lance la sous-session avec une première étape « réponds Prête, arrête-toi ». Règle Fable et l'effort par `set_session_model` et `set_session_effort`. Thibault confirme dans l'app. Envoie ensuite « Commence ».
 3. Écris le brief. Il contient :
    - l'avancée en une phrase, et le critère qui dit qu'elle est finie ;
